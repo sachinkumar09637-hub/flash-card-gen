@@ -6,7 +6,6 @@ import { initializeFirebase } from '@/firebase';
 
 interface FirebaseClientProviderProps {
   children: ReactNode;
-  params?: any;
 }
 
 export function FirebaseClientProvider({ children }: FirebaseClientProviderProps) {
