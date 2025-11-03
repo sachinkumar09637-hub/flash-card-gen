@@ -115,11 +115,8 @@ export default function AuthPage() {
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <Button onClick={() => handleAuth(false)} disabled={isLoading} size="lg">
-                {isLoading ? <Loader2 className="animate-spin" /> : 'Login'}
-              </Button>
-              <Button onClick={() => handleAuth(true)} disabled={isLoading} variant="secondary" size="lg">
+            <div className="mt-6 flex justify-center">
+              <Button onClick={() => handleAuth(true)} disabled={isLoading} variant="secondary" size="lg" className="w-full md:w-auto">
                 {isLoading ? <Loader2 className="animate-spin" /> : 'Sign Up'}
               </Button>
             </div>
