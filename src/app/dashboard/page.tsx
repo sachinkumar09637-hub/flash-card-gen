@@ -34,7 +34,7 @@ export default function Dashboard() {
   return (
     <>
       <Header />
-      <main className="flex-grow pt-16">
+      <main className="flex-grow">
         <section id="home" className="relative text-center py-20 md:py-32 lg:py-40 bg-card">
            {heroImage && (
              <Image 

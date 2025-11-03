@@ -5,7 +5,10 @@ import { Sparkles } from "lucide-react";
 
 export function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-primary text-primary-foreground">
+    <header
+      className="bg-primary text-primary-foreground"
+      suppressHydrationWarning
+    >
       <div
         className="container mx-auto flex h-16 items-center justify-start px-4"
         suppressHydrationWarning
