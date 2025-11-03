@@ -7,9 +7,29 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
+import FlashcardCarousel from "@/components/flashcard-carousel";
 
 export default function Dashboard() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero');
+
+  const exampleFlashcards = [
+    {
+      question: "What is Generative AI?",
+      answer: "A type of artificial intelligence that can create new and original content, like text, images, music, and code."
+    },
+    {
+      question: "What is a Large Language Model (LLM)?",
+      answer: "An AI model trained on vast amounts of text data to understand and generate human-like language."
+    },
+    {
+      question: "Name a popular example of a generative AI model for text.",
+      answer: "GPT (Generative Pre-trained Transformer) series by OpenAI, or Gemini by Google."
+    },
+    {
+      question: "What is 'prompt engineering'?",
+      answer: "The process of designing and refining input prompts to get the best possible output from a generative AI model."
+    }
+  ];
 
   return (
     <>
@@ -63,6 +83,18 @@ export default function Dashboard() {
                     <p className="text-muted-foreground">Flip through your new digital flashcards and master the material.</p>
                 </div>
             </div>
+          </div>
+        </section>
+
+        <section id="examples" className="py-16 md:py-24 bg-secondary">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-headline font-bold">See It in Action</h2>
+              <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
+                Here are some example flashcards generated from a paragraph about Generative AI.
+              </p>
+            </div>
+            <FlashcardCarousel flashcards={exampleFlashcards} />
           </div>
         </section>
 
