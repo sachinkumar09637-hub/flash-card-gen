@@ -12,7 +12,7 @@ export function Header() {
   const navLinks = [
     { href: "#home", label: "Home" },
     { href: "#about", label: "About" },
-    { href: "#generator", label: "Generator" },
+    { href: "#generator", label: "Get Started" },
   ];
 
   return (
