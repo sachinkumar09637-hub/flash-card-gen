@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Student happily studying with flashcards",
+      "imageUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3R1ZGVudCUyMGxlYXJuaW5nfGVufDB8fHx8MTc2MjE1MDkyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student learning"
+    },
+    {
+      "id": "pasteText",
+      "description": "Person pasting text into a text area",
+      "imageUrl": "https://images.unsplash.com/photo-1646839083586-cf7747c1e9bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0eXBpbmclMjBjb21wdXRlcnxlbnwwfHx8fDE3NjIxNzE0Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "typing computer"
+    },
+    {
+      "id": "aiMagic",
+      "description": "Abstract representation of AI processing information",
+      "imageUrl": "https://images.unsplash.com/photo-1758657286956-f944e1d2e75a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGNpcmN1aXRzfGVufDB8fHx8MTc2MjA3NzY5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract circuits"
+    },
+    {
+      "id": "studyFlashcards",
+      "description": "Person studying with flashcards",
+      "imageUrl": "https://images.unsplash.com/photo-1586161713586-d0055e438da4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkeWluZyUyMG5vdGVzfGVufDB8fHx8MTc2MjE3MTQ3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "studying notes"
+    }
+  ]
 }
