@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { handleGenerateFlashcards } from '@/app/actions';
@@ -36,7 +36,7 @@ function SubmitButton() {
 
 
 export default function FlashcardGenerator() {
-  const [state, formAction] = useFormState(handleGenerateFlashcards, initialState);
+  const [state, formAction] = useActionState(handleGenerateFlashcards, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
