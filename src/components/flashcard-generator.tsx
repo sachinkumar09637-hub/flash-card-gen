@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useActionState } from 'react';
+import { useEffect } from 'react';
+import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -8,7 +9,6 @@ import { handleGenerateFlashcards } from '@/app/actions';
 import FlashcardCarousel from './flashcard-carousel';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
-import { Card, CardContent } from './ui/card';
 
 const initialState = {
   flashcards: null,
@@ -55,7 +55,7 @@ export default function FlashcardGenerator() {
         <Textarea
           name="text"
           placeholder="Paste your text here (minimum 50 characters)..."
-          className="min-h-[200px] text-base p-4"
+          className="min-h-[200px] text-base p-4 shadow-inner"
           required
         />
         <div className="flex justify-center">
