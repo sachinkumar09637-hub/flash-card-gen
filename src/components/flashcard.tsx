@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -8,15 +7,15 @@ import { cn } from '@/lib/utils';
 interface FlashcardProps {
   question: string;
   answer: string;
+  isFlipped: boolean;
+  onFlip: () => void;
 }
 
-export function Flashcard({ question, answer }: FlashcardProps) {
-  const [isFlipped, setIsFlipped] = useState(false);
-
+export function Flashcard({ question, answer, isFlipped, onFlip }: FlashcardProps) {
   return (
     <div
       className="group h-80 w-full [perspective:1000px] cursor-pointer"
-      onClick={() => setIsFlipped(!isFlipped)}
+      onClick={onFlip}
     >
       <div
         className={cn(
