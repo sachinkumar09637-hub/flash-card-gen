@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Header } from "@/components/layout/header";
@@ -7,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
-import FlashcardCarousel from "@/components/flashcard-carousel";
+import FlashcardGrid from "@/components/flashcard-grid";
 
 export default function Dashboard() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero');
@@ -94,7 +95,7 @@ export default function Dashboard() {
                 Here are some example flashcards generated from a paragraph about Generative AI.
               </p>
             </div>
-            <FlashcardCarousel flashcards={exampleFlashcards} />
+            <FlashcardGrid flashcards={exampleFlashcards} />
           </div>
         </section>
 

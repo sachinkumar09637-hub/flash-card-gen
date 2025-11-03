@@ -1,12 +1,12 @@
+
 'use client';
 
-import { useEffect } from 'react';
-import { useActionState } from 'react';
+import { useEffect, useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { handleGenerateFlashcards } from '@/app/actions';
-import FlashcardCarousel from './flashcard-carousel';
+import FlashcardGrid from './flashcard-grid';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
 
@@ -66,7 +66,7 @@ export default function FlashcardGenerator() {
       {state.flashcards && state.flashcards.length > 0 && (
         <div className="mt-12">
           <h3 className="text-2xl font-bold text-center mb-6 font-headline">Your Flashcards are Ready!</h3>
-          <FlashcardCarousel flashcards={state.flashcards} />
+          <FlashcardGrid flashcards={state.flashcards} />
         </div>
       )}
     </div>
