@@ -1,0 +1,126 @@
+/**
+ * @fileoverview Firestore Security Rules for FlashGenius.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model. Users can only access
+ * their own data (profile, flashcard sets, and flashcards). This is achieved
+ * through path-based authorization.
+ *
+ * Data Structure:
+ * All data is nested under /users/{userId}. Flashcard sets are stored as
+ * /users/{userId}/flashcardSets/{flashcardSetId}, and individual flashcards are
+ * stored as
+ * /users/{userId}/flashcardSets/{flashcardSetId}/flashcards/{flashcardId}.
+ *
+ * Key Security Decisions:
+ * - No user listing: Listing all users is disallowed for privacy.
+ * - Strict ownership: All write operations require the user to be the owner of
+ *   the document.
+ * - Data denormalization is used to simplify rules and improve performance.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Secures the user profile document. Only the user can read,
+     * create, update, or delete their own profile.
+     * @path /users/{userId}
+     * @allow (create) User 'user_abc' can create their profile if
+     *   request.auth.uid == userId.
+     * @allow (get, update, delete) User 'user_abc' can read, update, or delete
+     *   their profile if request.auth.uid == userId.
+     * @deny (create) User 'user_xyz' cannot create a profile with userId
+     *   'user_abc'.
+     * @deny (get, update, delete) User 'user_xyz' cannot read, update, or
+     *   delete the profile of user 'user_abc'.
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Secures flashcard sets. Only the owning user can create, read,
+     * update, or delete flashcard sets under their user ID.
+     * @path /users/{userId}/flashcardSets/{flashcardSetId}
+     * @allow (create) User 'user_abc' can create a flashcard set under their ID.
+     * @allow (get, list, update, delete) User 'user_abc' can read, list,
+     *   update, or delete flashcard sets under their ID.
+     * @deny (create) User 'user_xyz' cannot create flashcard sets under
+     *   'user_abc' ID.
+     * @deny (get, list, update, delete) User 'user_xyz' cannot read, list,
+     *   update, or delete flashcard sets under 'user_abc' ID.
+     * @principle Enforces ownership for all operations on flashcard sets.
+     */
+    match /users/{userId}/flashcardSets/{flashcardSetId} {
+        function isSignedIn() {
+            return request.auth != null;
+        }
+
+        function isOwner(userId) {
+            return request.auth.uid == userId;
+        }
+
+        function isExistingOwner(userId) {
+            return isOwner(userId) && resource != null;
+        }
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Secures individual flashcards within a flashcard set. Only the
+     * owning user can create, read, update, or delete flashcards within their
+     * flashcard sets.
+     * @path
+     * /users/{userId}/flashcardSets/{flashcardSetId}/flashcards/{flashcardId}
+     * @allow (create) User 'user_abc' can create a flashcard in their flashcard
+     *   set.
+     * @allow (get, list, update, delete) User 'user_abc' can read, list,
+     *   update, or delete flashcards in their flashcard set.
+     * @deny (create) User 'user_xyz' cannot create flashcards in 'user_abc'
+     *   flashcard set.
+     * @deny (get, list, update, delete) User 'user_xyz' cannot read, list,
+     *   update, or delete flashcards in 'user_abc' flashcard set.
+     * @principle Enforces ownership for all operations on flashcards.
+     */
+    match /users/{userId}/flashcardSets/{flashcardSetId}/flashcards/{flashcardId} {
+        function isSignedIn() {
+            return request.auth != null;
+        }
+
+        function isOwner(userId) {
+            return request.auth.uid == userId;
+        }
+
+        function isExistingOwner(userId) {
+            return isOwner(userId) && resource != null;
+        }
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.flashcardSetId == flashcardSetId;
+      allow update: if isExistingOwner(userId) && request.resource.data.flashcardSetId == resource.data.flashcardSetId;
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "FlashcardSet": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FlashcardSet",
+      "type": "object",
+      "description": "Represents a set of flashcards generated from a user's text input.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Flashcard Set."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who created this flashcard set. (Relationship: User 1:N FlashcardSet)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name or title given to the flashcard set."
+        },
+        "sourceText": {
+          "type": "string",
+          "description": "The original text input used to generate the flashcards."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the flashcard set was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "sourceText",
+        "createdAt"
+      ]
+    },
+    "Flashcard": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Flashcard",
+      "type": "object",
+      "description": "Represents a single flashcard within a flashcard set.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Flashcard."
+        },
+        "flashcardSetId": {
+          "type": "string",
+          "description": "Reference to the FlashcardSet this flashcard belongs to. (Relationship: FlashcardSet 1:N Flashcard)"
+        },
+        "frontText": {
+          "type": "string",
+          "description": "The text displayed on the front of the flashcard (e.g., the question or term)."
+        },
+        "backText": {
+          "type": "string",
+          "description": "The text displayed on the back of the flashcard (e.g., the answer or definition)."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the flashcard was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "flashcardSetId",
+        "frontText",
+        "backText",
+        "createdAt"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the FlashGenius application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's username."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "username",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. Path-based ownership ensures only the user can access their own profile data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/flashcardSets/{flashcardSetId}",
+        "definition": {
+          "entityName": "FlashcardSet",
+          "schema": {
+            "$ref": "#/backend/entities/FlashcardSet"
+          },
+          "description": "Stores flashcard sets created by a user. Path-based ownership ensures only the user can access their own flashcard sets.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "flashcardSetId",
+              "description": "The unique identifier of the flashcard set."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/flashcardSets/{flashcardSetId}/flashcards/{flashcardId}",
+        "definition": {
+          "entityName": "Flashcard",
+          "schema": {
+            "$ref": "#/backend/entities/Flashcard"
+          },
+          "description": "Stores individual flashcards within a flashcard set. Path-based ownership ensures only the user can access their own flashcards.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "flashcardSetId",
+              "description": "The unique identifier of the flashcard set."
+            },
+            {
+              "name": "flashcardId",
+              "description": "The unique identifier of the flashcard."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure secure and scalable data management for the FlashGenius application. It leverages path-based ownership for user-specific data, ensuring that only the owning user can access their flashcard sets and flashcards. This approach eliminates the need for complex security rules involving `get()` calls, promoting Authorization Independence and atomic operations. Segregation of user data into dedicated collections enhances security and simplifies rules. FlashcardSets and Flashcards will exist under their corresponding user id, enabling easy data retrieval and secure management. This enforces the principle that Rules are not Filters (QAPs) as list operations will be inherently secure due to the path-based ownership model."
+  }
+}
