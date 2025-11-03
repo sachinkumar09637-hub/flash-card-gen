@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Button } from './ui/button';
 import { RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -16,15 +15,14 @@ export function Flashcard({ question, answer }: FlashcardProps) {
 
   return (
     <div
-      className={cn(
-        "group h-80 w-full [perspective:1000px] cursor-pointer",
-        isFlipped ? '[transform:rotateY(180deg)]' : ''
-      )}
+      className="group h-80 w-full [perspective:1000px] cursor-pointer"
       onClick={() => setIsFlipped(!isFlipped)}
     >
       <div
-        className="relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]"
-        style={{ transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+        className={cn(
+          "relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]",
+          isFlipped ? '[transform:rotateY(180deg)]' : ''
+        )}
       >
         {/* Front of card */}
         <Card className="absolute inset-0 [backface-visibility:hidden]">
