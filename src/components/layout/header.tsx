@@ -17,7 +17,7 @@ export function Header() {
           <Sparkles className="h-6 w-6 text-white" />
           <span className="text-xl font-bold font-headline">FlashGenius</span>
         </Link>
-        <nav className="hidden md:flex gap-6">
+        <nav className="flex gap-6">
           <Link href="#home" className="text-sm font-medium hover:underline underline-offset-4">Home</Link>
           <Link href="#about" className="text-sm font-medium hover:underline underline-offset-4">About</Link>
           <Link href="#generator" className="text-sm font-medium hover:underline underline-offset-4">Get Started</Link>
