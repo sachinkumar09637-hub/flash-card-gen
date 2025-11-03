@@ -10,10 +10,6 @@
           "type": "string",
           "description": "Unique identifier for the Flashcard Set."
         },
-        "userId": {
-          "type": "string",
-          "description": "Reference to the User who created this flashcard set. (Relationship: User 1:N FlashcardSet)"
-        },
         "name": {
           "type": "string",
           "description": "The name or title given to the flashcard set."
@@ -30,7 +26,6 @@
       },
       "required": [
         "id",
-        "userId",
         "name",
         "sourceText",
         "createdAt"
@@ -71,77 +66,24 @@
         "backText",
         "createdAt"
       ]
-    },
-    "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
-      "type": "object",
-      "description": "Represents a user of the FlashGenius application.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the User."
-        },
-        "email": {
-          "type": "string",
-          "description": "The user's email address.",
-          "format": "email"
-        },
-        "username": {
-          "type": "string",
-          "description": "The user's username."
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the user account was created.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "email",
-        "createdAt"
-      ]
     }
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous",
-      "google.com"
+      "anonymous"
     ]
   },
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profile information. Path-based ownership ensures only the user can access their own profile data.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/flashcardSets/{flashcardSetId}",
+        "path": "/flashcardSets/{flashcardSetId}",
         "definition": {
           "entityName": "FlashcardSet",
           "schema": {
             "$ref": "#/backend/entities/FlashcardSet"
           },
-          "description": "Stores flashcard sets created by a user. Path-based ownership ensures only the user can access their own flashcard sets.",
+          "description": "Stores flashcard sets. Open to all authenticated users.",
           "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
             {
               "name": "flashcardSetId",
               "description": "The unique identifier of the flashcard set."
@@ -150,18 +92,14 @@
         }
       },
       {
-        "path": "/users/{userId}/flashcardSets/{flashcardSetId}/flashcards/{flashcardId}",
+        "path": "/flashcardSets/{flashcardSetId}/flashcards/{flashcardId}",
         "definition": {
           "entityName": "Flashcard",
           "schema": {
             "$ref": "#/backend/entities/Flashcard"
           },
-          "description": "Stores individual flashcards within a flashcard set. Path-based ownership ensures only the user can access their own flashcards.",
+          "description": "Stores individual flashcards within a flashcard set. Open to all authenticated users.",
           "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
             {
               "name": "flashcardSetId",
               "description": "The unique identifier of the flashcard set."
@@ -174,6 +112,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to ensure secure and scalable data management for the FlashGenius application. It leverages path-based ownership for user-specific data, ensuring that only the owning user can access their flashcard sets and flashcards. This approach eliminates the need for complex security rules involving `get()` calls, promoting Authorization Independence and atomic operations. Segregation of user data into dedicated collections enhances security and simplifies rules. FlashcardSets and Flashcards will exist under their corresponding user id, enabling easy data retrieval and secure management. This enforces the principle that Rules are not Filters (QAPs) as list operations will be inherently secure due to the path-based ownership model."
+    "reasoning": "With authentication removed, the Firestore structure is simplified. Data is no longer nested under user IDs. Security rules will be updated to allow access for anonymously authenticated users, ensuring that while there are no individual accounts, basic app security is maintained."
   }
 }

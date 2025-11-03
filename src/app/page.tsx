@@ -1,13 +1,20 @@
 'use client';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useUser } from '@/firebase';
-import { Loader2 } from 'lucide-react';
-import AuthPage from '@/components/auth-page';
+import { useFirebase } from '@/firebase';
+import { signInAnonymously } from 'firebase/auth';
 
 export default function Home() {
-  const { user, isUserLoading } = useUser();
+  const { auth, user, isUserLoading } = useFirebase();
   const router = useRouter();
+
+  useEffect(() => {
+    if (auth && !user && !isUserLoading) {
+      signInAnonymously(auth).catch((error) => {
+        console.error("Anonymous sign-in failed", error);
+      });
+    }
+  }, [auth, user, isUserLoading]);
 
   useEffect(() => {
     if (!isUserLoading && user) {
@@ -15,17 +22,9 @@ export default function Home() {
     }
   }, [user, isUserLoading, router]);
 
-  if (isUserLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="h-16 w-16 animate-spin text-primary" />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <AuthPage />;
-  }
-
-  return null;
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <p>Loading...</p>
+    </div>
+  );
 }
