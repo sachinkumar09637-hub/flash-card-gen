@@ -5,6 +5,7 @@ import { generateFlashcards, GenerateFlashcardsOutput } from '@/ai/flows/generat
 
 const schema = z.object({
   text: z.string().min(50, { message: "Please provide at least 50 characters of text." }),
+  numberOfFlashcards: z.coerce.number().min(4).max(10),
 });
 
 type State = {
@@ -15,17 +16,21 @@ type State = {
 export async function handleGenerateFlashcards(prevState: State, formData: FormData): Promise<State> {
   const validatedFields = schema.safeParse({
     text: formData.get('text'),
+    numberOfFlashcards: formData.get('numberOfFlashcards'),
   });
 
   if (!validatedFields.success) {
+    const fieldErrors = validatedFields.error.flatten().fieldErrors;
+    const errorMessage = fieldErrors.text?.[0] || fieldErrors.numberOfFlashcards?.[0] || 'Invalid input.';
     return {
       flashcards: null,
-      error: validatedFields.error.flatten().fieldErrors.text?.[0] || 'Invalid input.',
+      error: errorMessage,
     };
   }
 
   try {
-    const result = await generateFlashcards({ text: validatedFields.data.text });
+    const { text, numberOfFlashcards } = validatedFields.data;
+    const result = await generateFlashcards({ text, numberOfFlashcards });
     if (result.flashcards && result.flashcards.length > 0) {
       return { flashcards: result.flashcards, error: null };
     }

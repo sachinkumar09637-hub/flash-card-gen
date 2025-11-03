@@ -12,6 +12,7 @@ import {z} from 'genkit';
 
 const GenerateFlashcardsInputSchema = z.object({
   text: z.string().describe('The text to generate flashcards from.'),
+  numberOfFlashcards: z.number().describe('The number of flashcards to generate.'),
 });
 export type GenerateFlashcardsInput = z.infer<typeof GenerateFlashcardsInputSchema>;
 
@@ -33,7 +34,7 @@ const prompt = ai.definePrompt({
   name: 'generateFlashcardsPrompt',
   input: {schema: GenerateFlashcardsInputSchema},
   output: {schema: GenerateFlashcardsOutputSchema},
-  prompt: `You are an expert in creating flashcards from text. Generate a list of flashcards (question and answer pairs) from the following text. Focus on key concepts and important details.
+  prompt: `You are an expert in creating flashcards from text. Generate exactly {{{numberOfFlashcards}}} flashcards (question and answer pairs) from the following text. Focus on key concepts and important details.
 
 Text: {{{text}}}`,
 });

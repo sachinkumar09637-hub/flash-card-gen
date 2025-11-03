@@ -9,6 +9,8 @@ import { handleGenerateFlashcards } from '@/app/actions';
 import FlashcardGrid from './flashcard-grid';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from './ui/label';
 
 const initialState = {
   flashcards: null,
@@ -58,8 +60,24 @@ export default function FlashcardGenerator() {
           className="min-h-[200px] text-base p-4 shadow-inner"
           required
         />
-        <div className="flex justify-center">
-          <SubmitButton />
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+            <div className="grid w-full max-w-sm items-center gap-1.5">
+                <Label htmlFor="numberOfFlashcards">Number of Flashcards</Label>
+                <Select name="numberOfFlashcards" defaultValue="6">
+                    <SelectTrigger id="numberOfFlashcards" className="w-full md:w-[180px]">
+                        <SelectValue placeholder="Number of flashcards" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="4">4</SelectItem>
+                        <SelectItem value="6">6</SelectItem>
+                        <SelectItem value="8">8</SelectItem>
+                        <SelectItem value="10">10</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+            <div className="flex justify-center w-full">
+                <SubmitButton />
+            </div>
         </div>
       </form>
 
